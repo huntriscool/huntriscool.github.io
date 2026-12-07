@@ -1,30 +1,28 @@
-/* =========================================================
-   Matthew Justic portfolio: styles
-   Mobile first: the base styles are for phones, and the
-   @media (min-width: ...) blocks at the bottom add the wider layouts.
-   ========================================================= */
-
 /* ---------- 1. Design tokens (change colours/fonts here) ---------- */
 :root {
-  --bg: #080b10;          /* page background */
-  --surface: #0f141c;     /* cards */
-  --border: #1f2733;      /* subtle borders */
-  --text: #e8ecf3;        /* main text */
-  --muted: #9aa6b8;       /* secondary text (still passes contrast on --bg) */
-  --accent: #6ea8ff;      /* the ONE accent colour: swap it to restyle the site */
-  --on-accent: #06101f;   /* text on top of the accent colour */
+  --bg: #080b10; /* page background */
+  --surface: #0f141c; /* cards */
+  --border: #1f2733; /* subtle borders */
+  --text: #e8ecf3; /* main text */
+  --muted: #9aa6b8; /* secondary text (still passes contrast on --bg) */
+  --accent: #6ea8ff; /* the ONE accent colour: swap it to restyle the site */
+  --on-accent: #06101f; /* text on top of the accent colour */
 
-  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --radius: 14px;
   --header-h: 64px;
 }
 
 /* ---------- 2. Base ---------- */
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);   /* stops the sticky nav covering section titles */
+  scroll-padding-top: var(--header-h); /* stops the sticky nav covering section titles */
 }
 
 body {
@@ -37,10 +35,25 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
-a { color: var(--accent); }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-h1, h2, h3, p { margin: 0; }
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: var(--accent);
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
 
 h2 {
   font-size: clamp(1.6rem, 4vw, 2.1rem);
@@ -49,7 +62,10 @@ h2 {
   margin-bottom: 1.25rem;
 }
 
-h3 { font-size: 1.1rem; font-weight: 700; }
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
 
 .container {
   width: 100%;
@@ -67,7 +83,8 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 
 .visually-hidden {
   position: absolute;
-  width: 1px; height: 1px;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -76,16 +93,19 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 /* Skip link: hidden until you tab to it */
 .skip-link {
   position: absolute;
-  left: 1rem; top: -4rem;
+  left: 1rem;
+  top: -4rem;
   background: var(--accent);
   color: var(--on-accent);
-  padding: .6rem 1rem;
+  padding: 0.6rem 1rem;
   border-radius: 8px;
   font-weight: 700;
   z-index: 100;
   text-decoration: none;
 }
-.skip-link:focus { top: 1rem; }
+.skip-link:focus {
+  top: 1rem;
+}
 
 /* ---------- 3. Header / nav ---------- */
 .site-header {
@@ -93,7 +113,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgba(8, 11, 16, .88);
+  background: rgba(8, 11, 16, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
@@ -118,30 +138,38 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   display: none;
   position: absolute;
   top: var(--header-h);
-  left: 0; right: 0;
+  left: 0;
+  right: 0;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
-  padding: .5rem 1.25rem 1rem;
+  padding: 0.5rem 1.25rem 1rem;
 }
-.nav-links.open { display: block; }
+.nav-links.open {
+  display: block;
+}
 
 .nav-links a {
   display: block;
-  padding: .75rem 0;
+  padding: 0.75rem 0;
   color: var(--muted);
   text-decoration: none;
   font-weight: 500;
 }
-.nav-links a:hover { color: var(--text); }
-.nav-links a.active { color: var(--accent); }
+.nav-links a:hover {
+  color: var(--text);
+}
+.nav-links a.active {
+  color: var(--accent);
+}
 
 /* Hamburger button (three lines drawn with CSS) */
 .menu-toggle {
-  margin-left: auto;               /* pushes the button to the right edge */
+  margin-left: auto; /* pushes the button to the right edge */
   background: none;
   border: 1px solid var(--border);
   border-radius: 10px;
-  width: 44px; height: 44px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -150,17 +178,26 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .menu-icon::before,
 .menu-icon::after {
   display: block;
-  width: 18px; height: 2px;
+  width: 18px;
+  height: 2px;
   background: var(--text);
   border-radius: 2px;
-  content: "";
+  content: '';
   position: relative;
 }
-.menu-icon::before { position: absolute; top: -6px; }
-.menu-icon::after  { position: absolute; top: 6px; }
+.menu-icon::before {
+  position: absolute;
+  top: -6px;
+}
+.menu-icon::after {
+  position: absolute;
+  top: 6px;
+}
 
 /* ---------- 4. Hero ---------- */
-.hero { padding: 3rem 0 4rem; }
+.hero {
+  padding: 3rem 0 4rem;
+}
 
 .hero-grid {
   display: grid;
@@ -169,12 +206,13 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 }
 
 .hero-photo {
-  order: -1;                       /* photo sits above the text on mobile */
-  width: 140px; height: 140px;
+  order: -1; /* photo sits above the text on mobile */
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
-  box-shadow: 0 0 0 6px rgba(110, 168, 255, .12);
+  box-shadow: 0 0 0 6px rgba(110, 168, 255, 0.12);
 }
 
 .hero-kicker {
@@ -201,42 +239,64 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: 0.75rem;
   margin-top: 1.75rem;
 }
 
 .btn {
   display: inline-block;
-  padding: .75rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
   border: 1px solid transparent;
-  transition: background-color .2s, border-color .2s, transform .2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
 }
-.btn-primary { background: var(--accent); color: var(--on-accent); }
-.btn-primary:hover { transform: translateY(-2px); }
-.btn-secondary { border-color: var(--border); color: var(--text); }
-.btn-secondary:hover { border-color: var(--accent); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
 
 .icon-links {
   display: flex;
-  gap: .75rem;
+  gap: 0.75rem;
   margin-top: 1.75rem;
 }
 .icon-links a {
   display: grid;
   place-items: center;
-  width: 44px; height: 44px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  transition: border-color .2s;
+  transition: border-color 0.2s;
 }
-.icon-links a:hover { border-color: var(--accent); }
-.icon-links svg { width: 20px; height: 20px; fill: var(--text); }
+.icon-links a:hover {
+  border-color: var(--accent);
+}
+.icon-links svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--text);
+}
 
 /* ---------- 5. Sections ---------- */
-.section { padding: 3.5rem 0; }
+.section {
+  padding: 3.5rem 0;
+}
 
 .lead {
   color: var(--muted);
@@ -244,7 +304,10 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   max-width: 68ch;
 }
 
-.meta { color: var(--muted); font-size: .95rem; }
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
 
 .note {
   margin-top: 2rem;
@@ -255,7 +318,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 /* Experience timeline: a line on the left with a dot per job */
 .timeline {
   border-left: 2px solid var(--border);
-  margin-left: .4rem;
+  margin-left: 0.4rem;
   display: grid;
   gap: 2rem;
 }
@@ -264,18 +327,20 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   padding-left: 1.5rem;
 }
 .timeline-item::before {
-  content: "";
+  content: '';
   position: absolute;
-  left: -7px; top: .45rem;
-  width: 12px; height: 12px;
+  left: -7px;
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   background: var(--accent);
 }
 .timeline-item ul,
 .card ul:not(.tags) {
-  margin-top: .75rem;
+  margin-top: 0.75rem;
   display: grid;
-  gap: .4rem;
+  gap: 0.4rem;
   color: var(--muted);
 }
 .timeline-item li,
@@ -285,10 +350,12 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 }
 .timeline-item li::before,
 .card ul:not(.tags) li::before {
-  content: "";
+  content: '';
   position: absolute;
-  left: 0; top: .7em;
-  width: 5px; height: 5px;
+  left: 0;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--muted);
 }
@@ -303,12 +370,25 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
-  transition: border-color .2s, transform .2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
-.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-.card p:not(.meta) { color: var(--muted); margin-top: .5rem; }
-.card .meta { margin-top: .35rem; }
-.card-dashed { border-style: dashed; background: transparent; }
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.card p:not(.meta) {
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.card .meta {
+  margin-top: 0.35rem;
+}
+.card-dashed {
+  border-style: dashed;
+  background: transparent;
+}
 
 .card-link {
   display: inline-block;
@@ -320,15 +400,17 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem;
+  gap: 0.5rem;
 }
-.card .tags { margin-top: 1rem; }
+.card .tags {
+  margin-top: 1rem;
+}
 .tags li {
-  padding: .35rem .9rem;
+  padding: 0.35rem 0.9rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 .tags .tag-placeholder {
   border-style: dashed;
@@ -339,16 +421,18 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .group-title {
   color: var(--muted);
   font-size: 1rem;
-  margin: 1.5rem 0 .75rem;
+  margin: 1.5rem 0 0.75rem;
 }
-.group-title:first-of-type { margin-top: 0; }
+.group-title:first-of-type {
+  margin-top: 0;
+}
 
 /* ---------- 6. Footer ---------- */
 .site-footer {
   border-top: 1px solid var(--border);
   padding: 2rem 0;
   color: var(--muted);
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 
 /* ---------- 7. Fade-in on scroll ---------- */
@@ -356,7 +440,9 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .js .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity .6s ease, transform .6s ease;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
 }
 .js .reveal.visible {
   opacity: 1;
@@ -365,27 +451,53 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 
 /* Respect people who turn animations off in their device settings */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- 8. Wider screens ---------- */
 @media (min-width: 700px) {
-  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 860px) {
-  .hero { padding: 5rem 0 6rem; }
+  .hero {
+    padding: 5rem 0 6rem;
+  }
 
-  .hero-grid { grid-template-columns: 1fr 260px; gap: 4rem; }
-  .hero-photo { order: 0; width: 260px; height: 260px; }
+  .hero-grid {
+    grid-template-columns: 1fr 260px;
+    gap: 4rem;
+  }
+  .hero-photo {
+    order: 0;
+    width: 260px;
+    height: 260px;
+  }
 
-  .section { padding: 5rem 0; }
+  .section {
+    padding: 5rem 0;
+  }
 
   /* Nav becomes a normal row of links; hamburger disappears */
-  .menu-toggle { display: none; }
-  .nav-bar nav { margin-left: auto; }
+  .menu-toggle {
+    display: none;
+  }
+  .nav-bar nav {
+    margin-left: auto;
+  }
   .nav-links {
     display: flex;
     position: static;
@@ -394,5 +506,8 @@ h3 { font-size: 1.1rem; font-weight: 700; }
     padding: 0;
     gap: 1.5rem;
   }
-  .nav-links a { padding: .5rem 0; font-size: .95rem; }
+  .nav-links a {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+  }
 }
